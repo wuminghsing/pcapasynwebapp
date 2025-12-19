@@ -1,0 +1,26 @@
+@page
+@model CaptureModel
+@{
+    ViewData["Title"] = "即時封包監控";
+}
+
+<h1>即時封包監控</h1>
+
+<ul id="packets"></ul>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+    <script>
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/packethub")
+            .build();
+
+        connection.on("ReceivePacket", function (packetInfo) {
+            const li = document.createElement("li");
+            li.textContent = packetInfo;
+            document.getElementById("packets").appendChild(li);
+        });
+
+        connection.start().catch(err => console.error(err));
+    </script>
+}
