@@ -39,7 +39,7 @@ namespace PcapAsynWebApp.Pages
                     Task.Run(async () =>
                     {
                         //byte[] lldpData = ethernetPacket.PayloadData;
-                        await _hubContext.Clients.All.SendAsync("ReceivePacket", LldpParser.ParseLldp(lldpData));
+                        await _hubContext.Clients.All.SendAsync("ReceivePacket", LldpParser.ParseLldpTlv(lldpData));
                     });
 
                      if(packageCount==0){
